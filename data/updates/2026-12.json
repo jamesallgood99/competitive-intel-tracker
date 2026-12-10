@@ -1,0 +1,173 @@
+{
+  "id": "2026-12",
+  "title": "Everyone wants the employer now",
+  "status": "published",
+  "createdAt": "2026-12-01",
+  "publishedAt": "2026-12-01",
+  "demo": true,
+  "window": {
+    "from": "2026-11-04",
+    "to": "2026-12-01"
+  },
+  "tldr": [
+    {
+      "text": "Riskloom opened Riskloom Signal, an employer risk score that it shares with the carrier. Ask the prospect who they want seeing their data first.",
+      "slug": "riskloom"
+    },
+    {
+      "text": "Liftwise Labs raised a Series B and says it will add cameras in 2027. Until then it's wearables only; sell what's live today.",
+      "slug": "liftwise-labs"
+    },
+    {
+      "text": "Tidewater's 2027 grants cover up to $25,000 of AI safety technology per policyholder. Bring it up in every Tidewater deal before budgets lock.",
+      "slug": "tidewater-state-fund"
+    }
+  ],
+  "industry": {
+    "trends": {
+      "summary": "Carrier-side and wearable vendors are reaching for the employer, the buyer we already serve.",
+      "items": [
+        {
+          "text": "Riskloom and Liftwise both announced moves toward employer-facing products this month. Neither ships before 2027, so prospects are buying a roadmap.",
+          "url": null
+        },
+        {
+          "text": "Accuracy guarantees are the new proof point. Expect buyers to ask what we promise when an alert is missed.",
+          "url": null
+        }
+      ]
+    },
+    "regulatory": {
+      "summary": "Year-end grant and budget cycles matter more than new rules this month.",
+      "items": [
+        {
+          "text": "State funds are publishing 2027 grant rules that make AI safety technology eligible. Grant money can close the gap with a free carrier pilot.",
+          "url": null
+        }
+      ]
+    },
+    "mna": {
+      "summary": "Merger fallout is showing up in service.",
+      "items": [
+        {
+          "text": "Ferncliff cut field loss-control staff ahead of the Ardent Re merger. Policyholders will see fewer visits through 2027.",
+          "url": null
+        }
+      ]
+    },
+    "health": {
+      "summary": "Specialty insurers are widening appetite to find growth while rates stay soft.",
+      "items": [
+        {
+          "text": "Larkspur moved from construction into light manufacturing and warehousing, which puts it in more of our deals next year.",
+          "url": null
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "ai-safety",
+      "name": "AI safety analytics",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "liftwise-labs",
+          "name": "Liftwise Labs",
+          "score": 5.5,
+          "whatChanged": "Raised a Series B and announced a camera module to sit alongside its wearables in 2027.",
+          "soWhat": "Ask when the camera module will be live at their sites, not announced. Keelstone runs on the cameras they already have, today.",
+          "changeIds": [
+            "c-2026-1110-01"
+          ]
+        },
+        {
+          "slug": "sightwell",
+          "name": "Sightwell",
+          "score": 5.0,
+          "whatChanged": "Launched Sightwell Assure, an alert-accuracy guarantee with service credits for missed PPE alerts.",
+          "soWhat": "A service credit doesn't undo an injury. Ask how Sightwell detects its own misses, then show how Keelstone reviews alerts with the safety team every week.",
+          "changeIds": [
+            "c-2026-1105-01"
+          ]
+        },
+        {
+          "slug": "watchpost-ai",
+          "name": "Watchpost AI",
+          "score": 2.25,
+          "whatChanged": "Field intel says Watchpost is discounting Starter 40% in year one to land multi-site accounts.",
+          "soWhat": "Ask for the year-two price in writing. A first-year discount on a per-site plan gets expensive as sites are added.",
+          "changeIds": [
+            "c-2026-1120-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Lumenfield"
+      ]
+    },
+    {
+      "id": "insurtech",
+      "name": "Insurtech",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "riskloom",
+          "name": "Riskloom",
+          "score": 6.25,
+          "whatChanged": "Opened a beta of Riskloom Signal, an employer-facing risk score that is shared with the employer's carrier.",
+          "soWhat": "This is the first time Riskloom sells to employers. Lead with data ownership: Keelstone's data belongs to the employer, and they decide what the carrier sees.",
+          "changeIds": [
+            "c-2026-1112-01"
+          ]
+        },
+        {
+          "slug": "larkspur-insurance",
+          "name": "Larkspur Insurance",
+          "score": 5.0,
+          "whatChanged": "Expanded appetite from construction into light manufacturing and warehousing.",
+          "soWhat": "Larkspur's underwriting is strong on jobsites, untested in warehouses. Keelstone works on any policy, so pitch it alongside a Larkspur quote, not against it.",
+          "changeIds": [
+            "c-2026-1117-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Pennant Comp",
+        "Tally Comp"
+      ]
+    },
+    {
+      "id": "carriers",
+      "name": "Insurance carriers",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "ferncliff-insurance-group",
+          "name": "Ferncliff Insurance Group",
+          "score": 3.5,
+          "whatChanged": "Cut field loss-control staff ahead of the Ardent Re merger; regional visits move to a shared team.",
+          "soWhat": "Ferncliff policyholders are about to see less of their loss-control rep. Keelstone covers every shift in between.",
+          "changeIds": [
+            "c-2026-1119-01"
+          ]
+        },
+        {
+          "slug": "tidewater-state-fund",
+          "name": "Tidewater State Fund",
+          "score": 2.0,
+          "whatChanged": "Published 2027 safety grant guidelines: up to $25,000 per policyholder, with AI safety technology eligible.",
+          "soWhat": "Help Tidewater prospects apply. Grant money can cover most of a first-year Keelstone rollout.",
+          "changeIds": [
+            "c-2026-1124-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Cobaltrock Mutual",
+        "Harborline Casualty"
+      ]
+    }
+  ],
+  "sources": []
+}

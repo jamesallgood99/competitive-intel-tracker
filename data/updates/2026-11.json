@@ -1,0 +1,178 @@
+{
+  "id": "2026-11",
+  "title": "Free is the new pitch",
+  "status": "published",
+  "createdAt": "2026-11-03",
+  "publishedAt": "2026-11-03",
+  "demo": true,
+  "window": {
+    "from": "2026-10-07",
+    "to": "2026-11-03"
+  },
+  "tldr": [
+    {
+      "text": "Tally Comp launched Tally Insights and reps hear it pitched as \"Keelstone for free.\" It's a dashboard of past claims; ask what it does to prevent the next one.",
+      "slug": "tally-comp"
+    },
+    {
+      "text": "Watchpost AI now has a per-site Starter tier and is offering free 90-day pilots. Price the full program, not one site, and ask what happens on day 91.",
+      "slug": "watchpost-ai"
+    },
+    {
+      "text": "Pennant Comp paused new business in three states. Its customers there need a plan for renewal; get to their brokers first.",
+      "slug": "pennant-comp"
+    }
+  ],
+  "industry": {
+    "trends": {
+      "summary": "Competitors are giving away the first taste: free pilots, free dashboards, free carrier programs.",
+      "items": [
+        {
+          "text": "Free offers shorten evaluations but rarely include the coaching and reporting that change claim outcomes. Expect more \"good enough\" objections through year end.",
+          "url": null
+        },
+        {
+          "text": "Vendors are moving from custom quotes to published entry prices, which puts per-site math in front of buyers early.",
+          "url": null
+        }
+      ]
+    },
+    "regulatory": {
+      "summary": "Federal security frameworks are showing up in safety deals for the first time.",
+      "items": [
+        {
+          "text": "Lumenfield now claims FedRAMP Moderate \"in process\" as it chases federal power administrations. In-process is not authorized; ask for the date and the sponsoring agency.",
+          "url": null
+        }
+      ]
+    },
+    "mna": {
+      "summary": "Quiet month after October's deals.",
+      "items": [
+        {
+          "text": "Ferncliff and Ardent Re filed their merger paperwork. No change to the Q2 2027 close.",
+          "url": null
+        }
+      ]
+    },
+    "health": {
+      "summary": "Rates are still soft, but a few insurtechs are pulling back where their loss ratios ran hot.",
+      "items": [
+        {
+          "text": "Pennant's pause is the first sign that fast-growth insurtechs are paying for underpriced risk. Carrier stability is becoming a selling point again.",
+          "url": null
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "ai-safety",
+      "name": "AI safety analytics",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "watchpost-ai",
+          "name": "Watchpost AI",
+          "score": 6.75,
+          "whatChanged": "Launched a per-site Starter tier, offered free 90-day pilots to block evaluations, and raised default video retention to 90 days.",
+          "soWhat": "Run the numbers for every site the prospect has, not the one in the pilot. Then raise retention: 90 days of stored worker video is a privacy question their legal team will want answered.",
+          "changeIds": [
+            "c-2026-1009-01",
+            "c-2026-1014-01",
+            "c-2026-1029-01"
+          ]
+        },
+        {
+          "slug": "lumenfield",
+          "name": "Lumenfield",
+          "score": 4.0,
+          "whatChanged": "Added FedRAMP Moderate \"in process\" to its trust page and is targeting federal power administrations.",
+          "soWhat": "Only matters in federal deals. Everywhere else, keep leading with mid-market speed against its consultant-led rollout.",
+          "changeIds": [
+            "c-2026-1006-01",
+            "c-2026-1012-01"
+          ]
+        },
+        {
+          "slug": "sightwell",
+          "name": "Sightwell",
+          "score": 1.5,
+          "whatChanged": "Capterra rating fell from 4.5 to 4.3 on complaints about missed alerts.",
+          "soWhat": "Ask prospects how they'd know if an alert was missed. Point them to the reviews.",
+          "changeIds": [
+            "c-2026-1019-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Liftwise Labs"
+      ]
+    },
+    {
+      "id": "insurtech",
+      "name": "Insurtech",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "tally-comp",
+          "name": "Tally Comp",
+          "score": 6.0,
+          "whatChanged": "Launched Tally Insights, a cost-of-risk dashboard for policyholders, and its reps are pitching it as a free Keelstone.",
+          "soWhat": "Insights reports on claims after they happen. Keelstone sees the hazard before the claim. Ask the prospect which one changes their next renewal.",
+          "changeIds": [
+            "c-2026-1007-01",
+            "c-2026-1007-02",
+            "c-2026-1015-01"
+          ]
+        },
+        {
+          "slug": "pennant-comp",
+          "name": "Pennant Comp",
+          "score": 4.5,
+          "whatChanged": "Paused new business in three states while it refiles rates.",
+          "soWhat": "Pennant policyholders in those states will be shopping. Offer Keelstone as the way to keep their safety results when they move back to a traditional carrier.",
+          "changeIds": [
+            "c-2026-1027-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Riskloom",
+        "Larkspur Insurance"
+      ]
+    },
+    {
+      "id": "carriers",
+      "name": "Insurance carriers",
+      "tracked": 4,
+      "movers": [
+        {
+          "slug": "cobaltrock-mutual",
+          "name": "Cobaltrock Mutual",
+          "score": 3.5,
+          "whatChanged": "Field intel says SafeSight is being used to win renewals from other carriers, and the pilot is limited to accounts above $500K in premium.",
+          "soWhat": "Below $500K, SafeSight isn't an option, so don't bring it up. Above it, ask who keeps the findings if they change carriers.",
+          "changeIds": [
+            "c-2026-1017-01"
+          ]
+        },
+        {
+          "slug": "harborline-casualty",
+          "name": "Harborline Casualty",
+          "score": 1.5,
+          "whatChanged": "Launched a broker portal with self-serve loss runs and loss-control visit history.",
+          "soWhat": "Brokers will like it. Show them how the Keelstone broker report adds what the portal can't: what's happening on site between visits.",
+          "changeIds": [
+            "c-2026-1021-01"
+          ]
+        }
+      ],
+      "quiet": [
+        "Ferncliff Insurance Group",
+        "Tidewater State Fund"
+      ]
+    }
+  ],
+  "sources": []
+}
