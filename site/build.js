@@ -41,32 +41,92 @@ function freshness(card) {
 }
 
 // The public demo carries a ribbon linking James Allgood's other GTM tools. Forks with their own data don't show it.
-const PROJECT_RIBBON = `<!-- Project ribbon: cross-links James Allgood's open-source GTM tools. -->
+const PROJECT_RIBBON = `<!-- Project ribbon: cross-links James Allgood's open-source GTM tools through one project menu. -->
 <style>
-  .ja-ribbon { position: sticky; top: 0; z-index: 40; box-sizing: border-box; height: 36px; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: #15181e; color: #f3f4f6; font: 13px/1 "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; overflow-x: auto; white-space: nowrap; }
-  .ja-ribbon .ja-who { font-weight: 600; color: #f3f4f6; opacity: 1; margin-right: 6px; }
-  .ja-ribbon nav { display: flex; gap: 16px; }
-  .ja-ribbon a { color: #f3f4f6; opacity: 0.75; text-decoration: none; }
-  .ja-ribbon a:hover, .ja-ribbon a:focus-visible { opacity: 1; text-decoration: underline; }
-  .ja-ribbon a[aria-current="page"] { opacity: 1; font-weight: 600; padding-bottom: 3px; border-bottom: 2px solid #7f98ff; }
-  .ja-ribbon .ja-gh { margin-left: auto; }
+  .ja-ribbon { position: sticky; top: 0; z-index: 40; box-sizing: border-box; height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #15181e; color: #f3f4f6; font: 13px/1 "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; white-space: nowrap; }
+  .ja-ribbon a { color: #f3f4f6; text-decoration: none; }
+  .ja-ribbon .ja-who { font-weight: 600; }
+  .ja-ribbon .ja-sep { width: 1px; height: 16px; background: #3a3f4a; }
+  .ja-switch { position: relative; }
+  .ja-switch > button { font: inherit; color: #f3f4f6; background: transparent; border: 1px solid #3a3f4a; border-radius: 4px; padding: 5px 8px 5px 10px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .ja-switch > button:hover, .ja-switch > button[aria-expanded="true"] { background: #232832; border-color: #4a5160; }
+  .ja-switch > button .ja-cur { font-weight: 600; }
+  .ja-switch > button .ja-count { color: #9aa3b2; }
+  .ja-switch > button svg { width: 12px; height: 12px; transition: transform .15s ease; }
+  .ja-switch > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .ja-menu { position: absolute; top: calc(100% + 6px); left: 0; width: 360px; max-width: calc(100vw - 32px); background: #1b1f27; border: 1px solid #2f3541; border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,.45); padding: 6px; white-space: normal; text-align: left; }
+  .ja-menu[hidden] { display: none; }
+  .ja-menu .ja-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a93a3; padding: 8px 10px 6px; }
+  .ja-menu a { display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 7px; border: 0; opacity: 1; }
+  .ja-menu a:hover, .ja-menu a:focus-visible { background: #262c37; outline: none; text-decoration: none; }
+  .ja-menu a[aria-current="page"] { background: #232a3d; box-shadow: inset 3px 0 0 #7f98ff; }
+  .ja-menu .ja-ico { grid-row: span 2; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-weight: 700; font-size: 12px; color: #15181e; }
+  .ja-menu b { font-weight: 600; font-size: 13.5px; line-height: 1.3; color: #f3f4f6; }
+  .ja-menu small { grid-column: 2; color: #9aa3b2; font-size: 12px; line-height: 1.35; }
+  .ja-menu .ja-here { grid-row: span 2; font-size: 11px; font-weight: 600; color: #7f98ff; }
+  .ja-menu .ja-foot { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #2f3541; margin-top: 6px; padding: 10px 10px 6px; font-size: 12.5px; }
+  .ja-menu .ja-foot a { display: inline; padding: 0; color: #a3b5ff; }
+  .ja-menu .ja-foot a:hover { background: none; text-decoration: underline; }
+  .ja-ribbon .ja-gh { margin-left: auto; opacity: .75; }
+  .ja-ribbon .ja-gh:hover, .ja-ribbon .ja-gh:focus-visible { opacity: 1; text-decoration: underline; }
   .ja-ribbon .ja-tour { font: inherit; color: #15181e; background: #ffd200; border: 0; border-radius: 3px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
   .ja-ribbon .ja-tour:hover, .ja-ribbon .ja-tour:focus-visible { background: #ffe14d; }
-  .latest { top: 52px; }
+  @media (max-width: 640px) {
+    .ja-ribbon { padding: 0 12px; gap: 10px; }
+    .ja-ribbon .ja-who, .ja-ribbon .ja-sep, .ja-ribbon .ja-gh, .ja-switch .ja-count { display: none; }
+    .ja-menu { position: fixed; top: 42px; left: 12px; right: 12px; width: auto; max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ja-switch > button svg { transition: none; } }
 </style>
 <div class="ja-ribbon" role="navigation" aria-label="James Allgood's projects">
   <a class="ja-who" href="https://jamesallgood.com/ai-skills.html">James Allgood</a>
-  <nav>
-    <a href="https://jamesallgood99.github.io/gtm-simulator/">GTM Simulator</a>
-    <a href="https://jamesallgood99.github.io/competitive-intel-tracker/" aria-current="page">Competitive Intel Tracker</a>
-    <a href="https://jamesallgood99.github.io/acme-prospecting-agents/">Prospecting Agents</a>
-    <a href="https://jamesallgood99.github.io/full-funnel-attribution/">Full-Funnel Attribution</a>
-    <a href="https://jamesallgood99.github.io/win-loss-engine/">Win/Loss Engine</a>
-    <a href="https://jamesallgood99.github.io/ai-search-visibility/">AI Search Visibility</a>
-  </nav>
+  <span class="ja-sep" aria-hidden="true"></span>
+  <div class="ja-switch">
+    <button type="button" aria-expanded="false" aria-controls="ja-menu">
+      <span class="ja-cur">Competitive Intel Tracker</span><span class="ja-count">8 projects</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="ja-menu" id="ja-menu" hidden>
+      <div class="ja-label">Open-source GTM tools</div>
+      <a href="https://jamesallgood99.github.io/hivemind/"><span class="ja-ico" style="background:#7f98ff">H</span><b>Hivemind</b><span></span><small>One store of cited claims that feeds every tool</small></a>
+      <a href="https://jamesallgood99.github.io/gtm-simulator/"><span class="ja-ico" style="background:#5fd3a8">G</span><b>GTM Simulator</b><span></span><small>Test messaging against a synthetic market</small></a>
+      <a href="https://jamesallgood99.github.io/pricing-lab/"><span class="ja-ico" style="background:#ee86b8">$</span><b>Pricing Lab</b><span></span><small>Pick a pricing model, set price, defend it with value</small></a>
+      <a href="https://jamesallgood99.github.io/competitive-intel-tracker/" aria-current="page"><span class="ja-ico" style="background:#f0b43a">C</span><b>Competitive Intel Tracker</b><span class="ja-here">You are here</span><small>Win, parity and loss scorecards by competitor</small></a>
+      <a href="https://jamesallgood99.github.io/acme-prospecting-agents/"><span class="ja-ico" style="background:#f08a63">P</span><b>Prospecting Agents</b><span></span><small>Agentic outbound email, persona by persona</small></a>
+      <a href="https://jamesallgood99.github.io/full-funnel-attribution/"><span class="ja-ico" style="background:#9a82f7">F</span><b>Full-Funnel Attribution</b><span></span><small>Which assets and channels actually drive pipeline</small></a>
+      <a href="https://jamesallgood99.github.io/win-loss-engine/"><span class="ja-ico" style="background:#6fc3e8">W</span><b>Win/Loss Engine</b><span></span><small>The real reasons deals close or die</small></a>
+      <a href="https://jamesallgood99.github.io/ai-search-visibility/"><span class="ja-ico" style="background:#e9bd55">A</span><b>AI Search Visibility</b><span></span><small>Your share of AI answers against competitors</small></a>
+      <div class="ja-foot"><a href="https://github.com/jamesallgood99">All projects on GitHub</a><a href="https://jamesallgood.com/ai-skills.html">jamesallgood.com</a></div>
+    </div>
+  </div>
   <a class="ja-gh" href="https://github.com/jamesallgood99/competitive-intel-tracker">View source on GitHub</a>
   <button class="ja-tour" type="button" data-tour-open>Take the tour</button>
 </div>
+<script>
+  // Project menu: opens on click, closes on Escape, outside click or picking a project.
+  (function () {
+    var sw = document.querySelector('.ja-switch');
+    if (!sw) return;
+    var btn = sw.querySelector('button');
+    var menu = sw.querySelector('.ja-menu');
+    var links = function () { return Array.prototype.slice.call(menu.querySelectorAll('a[href]')); };
+    var set = function (open, focus) {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (open && focus) (menu.querySelector('[aria-current]') || links()[0]).focus();
+      if (!open && focus) btn.focus();
+    };
+    btn.addEventListener('click', function () { set(menu.hidden, false); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); set(true, true); } });
+    menu.addEventListener('keydown', function (e) {
+      var l = links(), i = l.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false, true); });
+    document.addEventListener('click', function (e) { if (!sw.contains(e.target)) set(false, false); });
+  })();
+</script>
 `;
 
 // The demo's product tour (site/assets/tour.js) gets its examples from the demo data, so the tour never
