@@ -69,8 +69,8 @@ const PROJECT_RIBBON = `<!-- Project ribbon: cross-links the tools in James Allg
   .ja-menu .ja-foot a:hover { background: none; text-decoration: underline; }
   .ja-ribbon .ja-gh { margin-left: auto; opacity: .75; }
   .ja-ribbon .ja-gh:hover, .ja-ribbon .ja-gh:focus-visible { opacity: 1; text-decoration: underline; }
-  .ja-ribbon .ja-tour { font: inherit; color: #15181e; background: #ffd200; border: 0; border-radius: 3px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
-  .ja-ribbon .ja-tour:hover, .ja-ribbon .ja-tour:focus-visible { background: #ffe14d; }
+  .ja-ribbon .ja-tour { font: inherit; color: #15181e; background: #7f98ff; border: 0; border-radius: 3px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
+  .ja-ribbon .ja-tour:hover, .ja-ribbon .ja-tour:focus-visible { background: #a3b5ff; }
   @media (max-width: 640px) {
     .ja-ribbon { padding: 0 12px; gap: 10px; }
     .ja-ribbon .ja-who, .ja-ribbon .ja-sep, .ja-ribbon .ja-gh, .ja-switch .ja-count { display: none; }
@@ -169,15 +169,30 @@ function tourScorecard(rows) {
 }
 const TOUR_DATA = isDemo ? JSON.stringify(tourData()).replace(/</g, '\\u003c') : 'null';
 
+// Same shell as the other tools in the Product Marketing OS (GTM Simulator, Hivemind, Pricing Lab):
+// a light sidebar with icons and verb hints, panels on a soft background, Instrument Sans, light and dark themes.
+const ICONS = {
+  home: 'M4 5h16v14H4zM8 9h8M8 13h5',
+  updates: 'M5 4h14v16l-7-4-7 4z',
+  changes: 'M3 12h4l3-8 4 16 3-8h4',
+  github: 'M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 .8 4.9 1.1 4.9 1.1a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V22',
+};
+const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+// Brand mark: the three verdict shapes (win square, parity triangle, loss circle) on the shared dark tile.
+const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--ink)"/><rect x="5.5" y="17" width="6" height="6" rx="1" fill="var(--win)"/><path d="M16 9.5l3.6 6.5h-7.2z" fill="var(--parity)"/><circle cx="23.5" cy="20" r="3.2" fill="var(--loss)"/></svg>`;
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317233A'/%3E%3Crect x='5.5' y='17' width='6' height='6' rx='1' fill='%2311A07A'/%3E%3Cpath d='M16 9.5l3.6 6.5h-7.2z' fill='%23E8A317'/%3E%3Ccircle cx='23.5' cy='20' r='3.2' fill='%23C7522A'/%3E%3C/svg%3E";
+
 function page({ title, body, depth, active, description }) {
   const prefix = '../'.repeat(depth);
   const nav = [
-    ['Battlecards', '', 'home'],
-    ['Monthly updates', 'updates/', 'updates'],
-    ['Changes', 'changes/', 'changes'],
+    ['Battlecards', '', 'home', 'by rival'],
+    ['Monthly updates', 'updates/', 'updates', '1st Tue'],
+    ['Changes', 'changes/', 'changes', 'weekly'],
   ]
-    .map(([label, href, key]) => `<a href="${prefix}${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`)
+    .map(([label, href, key, hint]) => `<a href="${prefix}${href}"${active === key ? ' aria-current="page"' : ''}>${icon(key)}${label}<span class="verb-hint">${hint}</span></a>`)
     .join('');
+  const latest = updates.find((u) => u.status === 'published');
+  const majors = changes.filter((c) => c.severity === 'major' && daysBetween(c.date, today) <= 30).length;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -188,22 +203,27 @@ ${description ? `<meta name="description" content="${esc(description)}">\n<meta 
 <meta property="og:title" content="${esc(title)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}assets/style.css">
 ${isDemo ? `<link rel="stylesheet" href="${prefix}assets/tour.css">` : ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' transform='rotate(45 8 8)' fill='%23ffd200' stroke='%2322303a' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="icon" href="${FAVICON}">
 </head>
 <body>
 ${isDemo ? PROJECT_RIBBON : ''}
-${isDemo ? `<div class="demo-note"><div class="wrap">Demo data. ${esc(config.company.name)} and every competitor here are fictional.</div></div>` : ''}
-<header class="topbar"><div class="wrap">
-<a class="brand" href="${prefix}">${esc(config.site.title)}</a>
-<nav aria-label="Main">${nav}</nav>
-</div></header>
-<main class="wrap">
+<div class="shell${isDemo ? ' has-ribbon' : ''}">
+<aside class="sidebar">
+<a class="brand" href="${prefix}">${BRAND_MARK}<span class="brand-name">${esc(config.site.title)}</span></a>
+<nav class="nav" aria-label="Main">${nav}</nav>
+<div class="side-card"><h4>Coverage</h4><div class="big">${live.length} competitors</div><div class="sub">${config.categories.length} categories${majors ? ` · ${majors} major change${majors > 1 ? 's' : ''} in 30 days` : ''}</div></div>
+${latest ? `<div class="side-card"><h4>Latest update</h4><a class="big" href="${prefix}updates/${latest.id}/">${esc(prettyMonth(latest.id))}</a><div class="sub">${esc(latest.title)}</div></div>` : ''}
+<div class="sidebar-foot">${isDemo ? '<span class="mode-pill demo">Demo data</span>' : ''}<span>Reps add intel in #${esc(config.slack.intelChannel)}</span><a class="btn small ghost" href="https://github.com/jamesallgood99/competitive-intel-tracker" rel="noopener">${icon('github')}Source and method</a></div>
+</aside>
+<main>
+${isDemo ? `<div class="banner"><span>You're looking at demo data. ${esc(config.company.name)} and every competitor here are fictional.</span><button class="btn small" type="button" data-tour-open>Take the tour</button></div>` : ''}
 ${body}
+<footer>Built from the ${esc(config.company.name)} competitive knowledge base. Reps add intel in #${esc(config.slack.intelChannel)}; an admin approves every change. Page built ${prettyDate(today)}.</footer>
 </main>
-<footer><div class="wrap">Built from the ${esc(config.company.name)} competitive knowledge base. Reps add intel in #${esc(config.slack.intelChannel)}; an admin approves every change. Page built ${prettyDate(today)}.</div></footer>
+</div>
 <script src="${prefix}assets/app.js" defer></script>
 ${isDemo ? `<script type="application/json" id="tour-data">${TOUR_DATA}</script>
 <script src="${prefix}assets/tour.js" data-base="${prefix}" data-autostart="${active === 'home' && depth === 0 ? 'true' : 'false'}" defer></script>` : ''}
@@ -231,7 +251,7 @@ function homePage() {
       return `<section class="category" aria-labelledby="cat-${cat.id}">
 <h2 id="cat-${cat.id}">${esc(cat.name)} <small>${members.length} tracked</small></h2>
 <p>${esc(cat.description)}</p>
-<ul class="roster">${rows || '<li class="muted" style="padding:12px 0">No battlecards in this category yet. Ask for one in Slack with /battlecard request.</li>'}</ul>
+<ul class="roster">${rows || '<li class="muted empty-row">No battlecards in this category yet. Ask for one in Slack with /battlecard request.</li>'}</ul>
 </section>`;
     })
     .join('');
@@ -240,7 +260,7 @@ function homePage() {
   const latestBox = latest
     ? `<aside class="latest" aria-labelledby="latest-h">
 <h2 id="latest-h">${esc(prettyMonth(latest.id))} update</h2>
-<p class="muted" style="margin-top:4px">The three things to know</p>
+<p class="muted small">The three things to know</p>
 <ol>${latest.tldr.map((t) => `<li>${esc(t.text)}${t.slug ? ` <a href="${cardHref('', t.slug)}">Card</a>` : ''}</li>`).join('')}</ol>
 <a class="more" href="updates/${latest.id}/">Read the full update</a>
 </aside>`
@@ -297,7 +317,7 @@ function battlecardPage(card) {
   const messaging = card.messaging.length
     ? `<ul class="chips">${card.messaging.map((m) => `<li>“${esc(m)}”</li>`).join('')}</ul>${
         cardChanges.length
-          ? `<h3 style="margin-top:22px">Recent changes</h3><ul class="changelog">${cardChanges
+          ? `<h3 class="sub-h">Recent changes</h3><ul class="changelog">${cardChanges
               .map((c) => `<li><time datetime="${c.date}">${prettyDate(c.date)}</time><span>${c.severity === 'major' ? '<span class="sev-major">Major: </span>' : ''}${esc(c.summary)}</span></li>`)
               .join('')}</ul>`
           : ''
@@ -348,7 +368,7 @@ function battlecardPage(card) {
     ['Founded', s.founded], ['Headquarters', s.hq], ['Employees', s.employees], ['Funding', s.funding], ['Leadership', s.leadership],
   ].filter(([, v]) => v);
   const snapshot = `${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}${
-    s.news?.length ? `<h3 style="margin-top:20px">News</h3><ul class="changelog">${s.news.map((n) => `<li><time datetime="${n.date}">${prettyDate(n.date)}</time><span>${esc(n.headline)}</span></li>`).join('')}</ul>` : ''
+    s.news?.length ? `<h3 class="sub-h">News</h3><ul class="changelog">${s.news.map((n) => `<li><time datetime="${n.date}">${prettyDate(n.date)}</time><span>${esc(n.headline)}</span></li>`).join('')}</ul>` : ''
   }`;
 
   const methodLabel = { fetch: 'Page monitored', search: 'Web search', api: 'Licensed API', upload: 'Admin upload' };
@@ -420,7 +440,7 @@ ${c.quiet?.length ? `<p class="quiet">Also tracked, quiet this month: ${c.quiet.
 <section class="tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">TL;DR: three things to know</h2>
 <ol>${u.tldr.map((t) => `<li>${esc(t.text)}${t.slug ? ` <a href="../../battlecards/${t.slug}/">Battlecard</a>` : ''}</li>`).join('')}</ol></section>
 <section class="section" aria-labelledby="ind-h"><h2 id="ind-h">The market</h2><div class="industry">${industry}</div></section>
-<h2 style="margin:8px 0 18px">Competitor movers</h2>
+<h2 class="group-h">Competitor movers</h2>
 ${cats}
 ${u.sources?.length ? `<section class="section"><h2>Sources</h2><ul>${u.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></section>` : ''}`;
   return page({ title: u.title, body, depth: 2, active: 'updates', description: u.tldr.map((t) => t.text).join(' ') });
@@ -429,10 +449,10 @@ ${u.sources?.length ? `<section class="section"><h2>Sources</h2><ul>${u.sources.
 function updatesIndex() {
   const published = updates.filter((u) => u.status === 'published');
   const next = nextFirstWeekday();
-  const body = `<h1 style="font-size:clamp(2rem,5vw,3rem)">Monthly updates</h1>
-<p class="muted" style="margin:8px 0 24px;max-width:var(--measure)">Posted in #${esc(config.slack.updatesChannel)} on the first Tuesday of each month: the top three things to know, the market, and the biggest movers in each category. Next one: ${prettyDate(next)}.</p>
+  const body = `<div class="page-head"><div><h1>Monthly updates</h1>
+<p class="lead">Posted in #${esc(config.slack.updatesChannel)} on the first Tuesday of each month: the top three things to know, the market, and the biggest movers in each category. Next one: ${prettyDate(next)}.</p></div></div>
 <ul class="update-list">${published
-    .map((u) => `<li><a href="${u.id}/">${esc(u.title)}</a><p class="muted" style="margin-top:4px">${prettyMonth(u.id)}. ${esc(u.tldr[0]?.text ?? '')}</p></li>`)
+    .map((u) => `<li><a href="${u.id}/">${esc(u.title)}</a><p class="muted small">${prettyMonth(u.id)}. ${esc(u.tldr[0]?.text ?? '')}</p></li>`)
     .join('') || '<li>The first update will appear here after it’s published.</li>'}</ul>`;
   return page({ title: 'Monthly updates', body, depth: 1, active: 'updates' });
 }
@@ -466,8 +486,8 @@ function changesPage() {
     })
     .join('');
   const opt = (pairs) => pairs.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
-  const body = `<h1 style="font-size:clamp(2rem,5vw,3rem)">Changes</h1>
-<p class="muted" style="margin-top:8px;max-width:var(--measure)">Everything the tracker has noticed: website changes from the weekly scan, review and rating moves, news, and field intel approved from Slack.</p>
+  const body = `<div class="page-head"><div><h1>Changes</h1>
+<p class="lead">Everything the tracker has noticed: website changes from the weekly scan, review and rating moves, news, and field intel approved from Slack.</p></div></div>
 <div class="filters" role="group" aria-label="Filter changes">
 <label>Category<select data-filter="cat"><option value="">All</option>${opt(config.categories.map((c) => [c.id, c.name]))}</select></label>
 <label>Type<select data-filter="type"><option value="">All</option>${opt(Object.entries(changeTypeLabel))}</select></label>

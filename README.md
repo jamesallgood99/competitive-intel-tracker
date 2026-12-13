@@ -6,9 +6,9 @@ thread. Every week it checks competitors' sites for changes. On the first Tuesda
 writes the update reps read before their next call.
 
 **[Open the live demo](https://jamesallgood99.github.io/competitive-intel-tracker/)** · Built by
-[James Allgood](https://www.linkedin.com/in/jamesallgood)
+[James Allgood](https://www.linkedin.com/in/jamesallgood) · Part of [The Product Marketing OS](https://jamesallgood.com/ai-skills.html), with the same design as [Hivemind](https://github.com/jamesallgood99/hivemind) and the [GTM Simulator](https://github.com/jamesallgood99/gtm-simulator)
 
-![A battlecard: the positioning statement on a hi-vis sign panel, then the quick-look scorecard with win, parity and loss marks for each capability](docs/screenshot.png)
+![A battlecard: the positioning statement in a callout at the top, then the quick-look scorecard with win, parity and loss marks for each capability](docs/screenshot.png)
 
 ## Why this exists
 
@@ -72,8 +72,8 @@ Each card has a link that never changes: `/battlecards/<competitor>/`. The top h
 in sixty seconds before a call. The bottom half is the reference.
 
 **Above the fold**
-- **Positioning statement:** two sentences, set like a safety sign so nobody misses it: how they position, and how and when we win.
-- **Quick look:** one row per capability, marked win, parity or loss. The shapes come from safety signage (green square, yellow triangle, red circle) so the scorecard reads without color.
+- **Positioning statement:** two sentences, set in a callout at the top so nobody misses it: how they position, and how and when we win.
+- **Quick look:** one row per capability, marked win, parity or loss. Each verdict has its own shape (green square, amber triangle, red circle) so the scorecard reads without color.
 - **Why we win** with a proof point for each, and **where they win**, so reps aren't ambushed.
 - **Objection handling:** what they'll say, what you say.
 - **Questions to ask the prospect:** each one points at a gap in their offer.
