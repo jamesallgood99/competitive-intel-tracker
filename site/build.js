@@ -196,6 +196,14 @@ function page({ title, body, depth, active, description }) {
   return `<!doctype html>
 <html lang="en">
 <head>
+<!-- Google Analytics (jamesallgood.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYF2QH090L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BYF2QH090L', { content_group: 'PMM OS demo' });
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
