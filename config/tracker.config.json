@@ -58,8 +58,30 @@
         "Data portability",
         "Worker privacy controls"
       ]
+    },
+    {
+      "id": "ap-automation",
+      "name": "AP automation (Acme Ledger)",
+      "company": "Acme Ledger",
+      "description": "Competitors to Acme Ledger, the AP automation product in the Hivemind, RampTime and ContentWaggle demos. These cards link to their send-ready content in ContentWaggle.",
+      "capabilities": [
+        "3-way matching accuracy",
+        "Invoice capture (OCR)",
+        "Pricing predictability",
+        "Time to go live",
+        "ERP sync",
+        "Multi-entity approvals",
+        "Vendor portal",
+        "SOC 2 and controls"
+      ]
     }
   ],
+
+  "contentWaggle": {
+    "baseUrl": "https://jamesallgood99.github.io/contentwaggle/",
+    "rep": "u3",
+    "_comment": "Competitors with a contentWaggle block get a 'Send-ready content' section that links to ContentWaggle, and their battlecard links to its ContentWaggle record. rep is the demo rep the links open as. A category's optional company field names whose product its cards compare against."
+  },
 
   "slack": {
     "intelChannel": "competitive-intel",

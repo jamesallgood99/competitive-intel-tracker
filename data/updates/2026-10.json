@@ -71,7 +71,8 @@
         { "slug": "tidewater-state-fund", "name": "Tidewater State Fund", "score": 1.5, "whatChanged": "Safety grants will cover AI safety technology starting in 2027.", "soWhat": "Good news for us: Tidewater policyholders can put grant money toward Keelstone. Mention it in every Tidewater deal.", "changeIds": ["c-2026-0930-01"] }
       ],
       "quiet": ["Harborline Casualty"]
-    }
+    },
+    { "id": "ap-automation", "name": "AP automation (Acme Ledger)", "tracked": 3, "movers": [], "quiet": ["Ledgerly", "Paystream", "Tallyline"] }
   ],
   "sources": []
 }

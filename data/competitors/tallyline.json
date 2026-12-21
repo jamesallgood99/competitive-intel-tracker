@@ -1,0 +1,207 @@
+{
+ "slug": "tallyline",
+ "name": "Tallyline",
+ "category": "ap-automation",
+ "website": "https://tallyline.example",
+ "status": "active",
+ "lastConfirmed": "2026-12-10",
+ "owner": "Product marketing",
+ "positioning": "Tallyline is the enterprise incumbent: deep controls, partner-led implementations of about five months, and annual contracts from $60,000. Acme Ledger wins on time to go live and total cost for mid-market finance teams.",
+ "scorecard": [
+  {
+   "capability": "3-way matching accuracy",
+   "verdict": "parity",
+   "note": "Strong, after a long setup."
+  },
+  {
+   "capability": "Invoice capture (OCR)",
+   "verdict": "parity",
+   "note": "Comparable."
+  },
+  {
+   "capability": "Pricing predictability",
+   "verdict": "win",
+   "note": "Annual contracts from $60,000 plus partner fees."
+  },
+  {
+   "capability": "Time to go live",
+   "verdict": "win",
+   "note": "Median 21 days vs about 5 months."
+  },
+  {
+   "capability": "ERP sync",
+   "verdict": "parity",
+   "note": "Deep, but partner-built."
+  },
+  {
+   "capability": "Multi-entity approvals",
+   "verdict": "loss",
+   "note": "Unlimited entities and complex hierarchies."
+  },
+  {
+   "capability": "Vendor portal",
+   "verdict": "parity",
+   "note": "Both included."
+  },
+  {
+   "capability": "SOC 2 and controls",
+   "verdict": "loss",
+   "note": "SOC 1 and SOC 2, plus an internal-audit module."
+  }
+ ],
+ "whyWeWin": [
+  {
+   "point": "Live this quarter",
+   "proof": "Median 21 days to go live."
+  },
+  {
+   "point": "No partner bill",
+   "proof": "Implementation is included in the platform fee."
+  }
+ ],
+ "whereTheyWin": [
+  "Enterprises over 2,000 employees",
+  "Complex approval hierarchies",
+  "Buyers who need SOC 1 reports"
+ ],
+ "objections": [
+  {
+   "theySay": "We're the safe choice for audit.",
+   "youSay": "Ask how many months of manual AP they'll run while the implementation finishes."
+  },
+  {
+   "theySay": "Our partners know your ERP.",
+   "youSay": "Ask for the partner's statement of work and its total cost."
+  }
+ ],
+ "landmines": [
+  "Who runs the implementation, and what does it cost?",
+  "How many customers are live on the version you saw in the demo?",
+  "What happens to the go-live date if your ERP upgrade slips?"
+ ],
+ "messaging": [
+  "The control platform for enterprise AP",
+  "Built for audit",
+  "Certified partner network"
+ ],
+ "products": [
+  {
+   "name": "Tallyline Enterprise",
+   "description": "AP, approvals and controls, annual contract"
+  }
+ ],
+ "compliance": [
+  {
+   "area": "SOC 1 Type II",
+   "them": "Yes",
+   "us": "No"
+  },
+  {
+   "area": "SOC 2 Type II",
+   "them": "Yes",
+   "us": "Yes"
+  }
+ ],
+ "customerSentiment": {
+  "asOf": "2026-12-01",
+  "sources": [
+   {
+    "name": "Gartner Peer Insights",
+    "rating": 4.2,
+    "reviews": 140
+   }
+  ],
+  "positive": [
+   {
+    "theme": "Controls",
+    "mentions": 40,
+    "detail": "Strong audit trail."
+   }
+  ],
+  "negative": [
+   {
+    "theme": "Implementation",
+    "mentions": 52,
+    "detail": "Long and costly rollouts."
+   }
+  ]
+ },
+ "employeeSentiment": null,
+ "fieldIntel": [
+  {
+   "date": "2026-11-21",
+   "author": "Marcus B. (AE)",
+   "text": "Summit Ridge's controller has been in a Tallyline rollout for seven months and is still processing invoices by hand.",
+   "source": "Discovery call",
+   "approvedBy": "Admin"
+  }
+ ],
+ "snapshot": {
+  "founded": 2004,
+  "hq": "Chicago, IL",
+  "employees": "2,000+",
+  "funding": "Private equity owned",
+  "leadership": "CEO: Grant Mercer",
+  "news": [
+   {
+    "date": "2026-09-15",
+    "headline": "Launched internal-audit module"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "url": "https://tallyline.example/",
+   "method": "fetch",
+   "purpose": "messaging",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://tallyline.example/pricing",
+   "method": "fetch",
+   "purpose": "pricing",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://tallyline.example/security",
+   "method": "fetch",
+   "purpose": "compliance",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "Tallyline reviews G2 Capterra",
+   "method": "search",
+   "purpose": "reviews",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  }
+ ],
+ "contentWaggle": {
+  "asset": "a4",
+  "enablement": [
+   {
+    "title": "Case study: Lakeview Clinics",
+    "type": "Case study",
+    "audience": "external",
+    "asset": "a16",
+    "note": "Chose Acme over Tallyline"
+   },
+   {
+    "title": "ERP integrations sheet",
+    "type": "One-pager",
+    "audience": "external",
+    "asset": "a14",
+    "note": "Pending approval"
+   },
+   {
+    "title": "Security and SOC 2 overview",
+    "type": "Whitepaper",
+    "audience": "external",
+    "asset": "a10"
+   }
+  ]
+ }
+}

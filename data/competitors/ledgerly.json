@@ -1,0 +1,199 @@
+{
+ "slug": "ledgerly",
+ "name": "Ledgerly",
+ "category": "ap-automation",
+ "website": "https://ledgerly.example",
+ "status": "active",
+ "lastConfirmed": "2026-12-10",
+ "owner": "Product marketing",
+ "positioning": "Ledgerly sells low-cost invoice capture to small finance teams, with a free tier and $0.99 an invoice. Acme Ledger wins above 200 employees, where buyers need 3-way matching, multi-entity approvals and real support.",
+ "scorecard": [
+  {
+   "capability": "3-way matching accuracy",
+   "verdict": "win",
+   "note": "Ledgerly doesn't match against receiving documents."
+  },
+  {
+   "capability": "Invoice capture (OCR)",
+   "verdict": "parity",
+   "note": "Good on typed invoices."
+  },
+  {
+   "capability": "Pricing predictability",
+   "verdict": "loss",
+   "note": "Free tier and $0.99 per invoice is hard to beat for small teams."
+  },
+  {
+   "capability": "Time to go live",
+   "verdict": "loss",
+   "note": "Self-serve setup in a day."
+  },
+  {
+   "capability": "ERP sync",
+   "verdict": "win",
+   "note": "One-way export only."
+  },
+  {
+   "capability": "Multi-entity approvals",
+   "verdict": "win",
+   "note": "Single entity only."
+  },
+  {
+   "capability": "Vendor portal",
+   "verdict": "win",
+   "note": "None."
+  },
+  {
+   "capability": "SOC 2 and controls",
+   "verdict": "win",
+   "note": "SOC 2 Type I only."
+  }
+ ],
+ "whyWeWin": [
+  {
+   "point": "Controls that pass audit",
+   "proof": "3-way matching and multi-entity approvals."
+  },
+  {
+   "point": "Support that answers",
+   "proof": "Named onboarding manager vs email-only support."
+  }
+ ],
+ "whereTheyWin": [
+  "Companies under 200 employees",
+  "Under 300 invoices a month",
+  "Buyers who only need capture"
+ ],
+ "objections": [
+  {
+   "theySay": "Why pay more for the same OCR?",
+   "youSay": "Capture is the easy part. Ask what happens when an invoice doesn't match the PO."
+  },
+  {
+   "theySay": "Set up in a day.",
+   "youSay": "Fast setup without matching means AP still checks every invoice by hand."
+  }
+ ],
+ "landmines": [
+  "How do you match invoices to what was actually received?",
+  "Who do you call when an approval gets stuck?",
+  "Will you have more than one entity in two years?"
+ ],
+ "messaging": [
+  "Start free",
+  "AP for small teams",
+  "Set up in a day"
+ ],
+ "products": [
+  {
+   "name": "Ledgerly Free",
+   "description": "Up to 50 invoices a month"
+  },
+  {
+   "name": "Ledgerly Pro",
+   "description": "$0.99 per invoice, approvals and export"
+  }
+ ],
+ "compliance": [
+  {
+   "area": "SOC 2",
+   "them": "Type I",
+   "us": "Type II"
+  }
+ ],
+ "customerSentiment": {
+  "asOf": "2026-12-01",
+  "sources": [
+   {
+    "name": "G2",
+    "rating": 4.6,
+    "reviews": 890
+   }
+  ],
+  "positive": [
+   {
+    "theme": "Easy setup",
+    "mentions": 210,
+    "detail": "Running the same day."
+   }
+  ],
+  "negative": [
+   {
+    "theme": "Support",
+    "mentions": 88,
+    "detail": "Slow email-only support."
+   }
+  ]
+ },
+ "employeeSentiment": null,
+ "fieldIntel": [
+  {
+   "date": "2026-12-03",
+   "author": "Priya N. (SDR)",
+   "text": "Two inbound leads under 150 employees said Ledgerly was 'good enough'. Qualify out below 200 employees unless they have multiple entities.",
+   "source": "Inbound calls",
+   "approvedBy": "Admin"
+  }
+ ],
+ "snapshot": {
+  "founded": 2020,
+  "hq": "Toronto, ON",
+  "employees": "120–150",
+  "funding": "Series A, $28M",
+  "leadership": "CEO: Omar Haddad",
+  "news": [
+   {
+    "date": "2026-11-02",
+    "headline": "Added Sage Intacct export"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "url": "https://ledgerly.example/",
+   "method": "fetch",
+   "purpose": "messaging",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://ledgerly.example/pricing",
+   "method": "fetch",
+   "purpose": "pricing",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://ledgerly.example/security",
+   "method": "fetch",
+   "purpose": "compliance",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "Ledgerly reviews G2 Capterra",
+   "method": "search",
+   "purpose": "reviews",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  }
+ ],
+ "contentWaggle": {
+  "asset": "a3",
+  "enablement": [
+   {
+    "title": "Case study: Lakeview Clinics",
+    "type": "Case study",
+    "audience": "external",
+    "asset": "a16",
+    "note": "Multi-entity approvals"
+   },
+   {
+    "title": "Renewal playbook",
+    "type": "Playbook",
+    "audience": "internal",
+    "asset": "a15"
+   }
+  ]
+ }
+}

@@ -172,6 +172,17 @@
         "Ferncliff Insurance Group",
         "Tidewater State Fund"
       ]
+    },
+    {
+      "id": "ap-automation",
+      "name": "AP automation (Acme Ledger)",
+      "tracked": 3,
+      "movers": [],
+      "quiet": [
+        "Ledgerly",
+        "Paystream",
+        "Tallyline"
+      ]
     }
   ],
   "sources": []

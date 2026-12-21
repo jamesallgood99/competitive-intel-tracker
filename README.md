@@ -27,6 +27,19 @@ This repo rebuilds that system from scratch, in the open. The sample market is f
 same made-up product from my [GTM Simulator](https://github.com/jamesallgood99/gtm-simulator)) and
 twelve made-up competitors. No CompScience data is in this repo.
 
+## Connected to ContentWaggle
+
+A fourth category, **AP automation (Acme Ledger)**, holds battlecards for Paystream, Ledgerly and
+Tallyline: the competitors of Acme Ledger, the sample product in [Hivemind](https://github.com/jamesallgood99/hivemind),
+[RampTime](https://github.com/jamesallgood99/ramptime) and [ContentWaggle](https://github.com/jamesallgood99/contentwaggle).
+Those cards sync into ContentWaggle as internal-only assets with an owner and a review schedule, and each
+card here gets a **Send-ready content** section that links to the approved case studies, one-pagers and
+templates a rep can send as tracked links. A change the weekly scan finds, like Paystream's December price
+increase, reaches ContentWaggle through Hivemind as a stale claim on every asset that still quotes the old price.
+
+A category can set its own `company` in `config/tracker.config.json`, so its cards compare against that
+product instead of the main one. The `contentWaggle` block in the same file sets where the links point.
+
 ## How reps use it
 
 Reps don't learn a new tool. Everything happens in Slack.

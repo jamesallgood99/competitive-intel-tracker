@@ -1,0 +1,239 @@
+{
+ "slug": "paystream",
+ "name": "Paystream",
+ "category": "ap-automation",
+ "website": "https://paystream.example",
+ "status": "active",
+ "lastConfirmed": "2026-12-10",
+ "owner": "Product marketing",
+ "positioning": "Paystream sells AP automation billed per invoice, and since December 8 its Standard plan costs $2.40 an invoice. Acme Ledger wins when the buyer has volume spikes or needs real 3-way matching: one platform fee, higher matching accuracy and a faster go-live.",
+ "scorecard": [
+  {
+   "capability": "3-way matching accuracy",
+   "verdict": "win",
+   "note": "98.6% vs 91% in head-to-head pilots."
+  },
+  {
+   "capability": "Invoice capture (OCR)",
+   "verdict": "parity",
+   "note": "Both read typed invoices well; ask about handwritten ones."
+  },
+  {
+   "capability": "Pricing predictability",
+   "verdict": "win",
+   "note": "Flat platform fee vs $2.40 per invoice."
+  },
+  {
+   "capability": "Time to go live",
+   "verdict": "win",
+   "note": "Median 21 days vs about 90."
+  },
+  {
+   "capability": "ERP sync",
+   "verdict": "parity",
+   "note": "Both sync two-way with NetSuite and Sage Intacct."
+  },
+  {
+   "capability": "Multi-entity approvals",
+   "verdict": "win",
+   "note": "Their rules are per entity only."
+  },
+  {
+   "capability": "Vendor portal",
+   "verdict": "loss",
+   "note": "Theirs has supplier payments built in."
+  },
+  {
+   "capability": "SOC 2 and controls",
+   "verdict": "parity",
+   "note": "Both SOC 2 Type II."
+  }
+ ],
+ "whyWeWin": [
+  {
+   "point": "Predictable cost",
+   "proof": "Quarter-end volume doesn't change the bill."
+  },
+  {
+   "point": "Fewer exceptions",
+   "proof": "98.6% matching accuracy in pilots, so AP clears more invoices untouched."
+  },
+  {
+   "point": "Live in weeks",
+   "proof": "Median go-live of 21 days."
+  }
+ ],
+ "whereTheyWin": [
+  "Buyers who want supplier payments in the same tool",
+  "Teams under 300 invoices a month, where per-invoice pricing is cheaper"
+ ],
+ "objections": [
+  {
+   "theySay": "Our AI matches invoices automatically.",
+   "youSay": "Ask for their exception rate on 3-way matches. Ours is under 2% in pilots."
+  },
+  {
+   "theySay": "You only pay for what you use.",
+   "youSay": "At $2.40 an invoice, a 3,000-invoice quarter-end month costs $7,200. Acme Pro is $3,500, every month."
+  }
+ ],
+ "landmines": [
+  "What did your AP bill look like the month after quarter end?",
+  "How many invoices still go to a person for matching today?",
+  "Is the vendor portal free on a monthly plan, or only on annual prepay?"
+ ],
+ "messaging": [
+  "AI-powered AP that pays for itself",
+  "Pay only for the invoices you process",
+  "Supplier payments, built in"
+ ],
+ "products": [
+  {
+   "name": "Paystream Standard",
+   "description": "Capture and 2-way matching, $2.40 per invoice"
+  },
+  {
+   "name": "Paystream Plus",
+   "description": "Adds 3-way matching and the vendor portal"
+  },
+  {
+   "name": "Paystream Pay",
+   "description": "Supplier payments"
+  }
+ ],
+ "compliance": [
+  {
+   "area": "SOC 2 Type II",
+   "them": "Yes",
+   "us": "Yes"
+  },
+  {
+   "area": "SSO and SCIM",
+   "them": "SSO only",
+   "us": "Yes"
+  }
+ ],
+ "customerSentiment": {
+  "asOf": "2026-12-01",
+  "sources": [
+   {
+    "name": "G2",
+    "rating": 4.3,
+    "reviews": 512
+   },
+   {
+    "name": "Capterra",
+    "rating": 4.4,
+    "reviews": 388
+   }
+  ],
+  "positive": [
+   {
+    "theme": "Supplier payments",
+    "mentions": 96,
+    "detail": "Paying vendors in the same tool."
+   }
+  ],
+  "negative": [
+   {
+    "theme": "Billing surprises",
+    "mentions": 71,
+    "detail": "Bills jump in busy months."
+   },
+   {
+    "theme": "Exceptions",
+    "mentions": 44,
+    "detail": "Too many invoices need manual matching."
+   }
+  ]
+ },
+ "employeeSentiment": null,
+ "fieldIntel": [
+  {
+   "date": "2026-12-09",
+   "author": "Sam L. (AE, Mid-Market)",
+   "text": "Brightwater Foods' CFO said Paystream's renewal quote went up 26% after the price change. She asked for our flat-fee pricing in writing.",
+   "source": "Discovery call",
+   "approvedBy": "Admin"
+  },
+  {
+   "date": "2026-11-18",
+   "author": "Marcus B. (AE)",
+   "text": "Paystream is offering three months free to switch from Acme at renewal.",
+   "source": "Customer call",
+   "approvedBy": "Admin"
+  }
+ ],
+ "snapshot": {
+  "founded": 2015,
+  "hq": "Austin, TX",
+  "employees": "800–900",
+  "funding": "Series E, $420M total",
+  "leadership": "CEO: Dana Whitfield",
+  "news": [
+   {
+    "date": "2026-12-08",
+    "headline": "Raised Standard plan to $2.40 per invoice"
+   },
+   {
+    "date": "2026-10-14",
+    "headline": "Launched Paystream Pay for supplier payments"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "url": "https://paystream.example/",
+   "method": "fetch",
+   "purpose": "messaging",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://paystream.example/pricing",
+   "method": "fetch",
+   "purpose": "pricing",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "https://paystream.example/security",
+   "method": "fetch",
+   "purpose": "compliance",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  },
+  {
+   "url": "Paystream reviews G2 Capterra",
+   "method": "search",
+   "purpose": "reviews",
+   "approvedBy": "Admin",
+   "approvedAt": "2026-08-12"
+  }
+ ],
+ "contentWaggle": {
+  "asset": "a2",
+  "enablement": [
+   {
+    "title": "Case study: Harbor & Pine Outfitters",
+    "type": "Case study",
+    "audience": "external",
+    "asset": "a8",
+    "note": "Switched from Paystream in 2025"
+   },
+   {
+    "title": "CFO one-pager: predictable cost",
+    "type": "One-pager",
+    "audience": "external",
+    "asset": "a5",
+    "note": "Goes live Dec 22"
+   },
+   {
+    "title": "Email template: CFO overage-risk opener",
+    "type": "Email template",
+    "audience": "internal",
+    "asset": "a13"
+   }
+  ]
+ }
+}

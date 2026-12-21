@@ -13,6 +13,7 @@ const competitors = listCompetitors();
 const live = competitors.filter((c) => c.status === 'active');
 const changes = readChanges();
 const updates = listUpdates();
+const DEMO_COMPANIES = [config.company.name, ...new Set(config.categories.map((c) => c.company).filter(Boolean))].join(' and ');
 const isDemo = updates.some((u) => u.demo) || competitors.some((c) => c.website?.endsWith('.example'));
 
 // ---------- helpers ----------
@@ -83,7 +84,7 @@ const PROJECT_RIBBON = `<!-- Project ribbon: cross-links the tools in James Allg
   <span class="ja-sep" aria-hidden="true"></span>
   <div class="ja-switch">
     <button type="button" aria-expanded="false" aria-controls="ja-menu">
-      <span class="ja-cur">Competitive Intel Tracker</span><span class="ja-count">9 projects</span>
+      <span class="ja-cur">Competitive Intel Tracker</span><span class="ja-count">10 projects</span>
       <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="ja-menu" id="ja-menu" hidden>
@@ -97,6 +98,7 @@ const PROJECT_RIBBON = `<!-- Project ribbon: cross-links the tools in James Allg
       <a href="https://jamesallgood99.github.io/win-loss-engine/"><span class="ja-ico" style="background:#6fc3e8">W</span><b>Win/Loss Engine</b><span></span><small>The real reasons deals close or die</small></a>
       <a href="https://jamesallgood99.github.io/ai-search-visibility/"><span class="ja-ico" style="background:#e9bd55">A</span><b>AI Search Visibility</b><span></span><small>Your share of AI answers against competitors</small></a>
       <a href="https://jamesallgood99.github.io/ramptime/"><span class="ja-ico" style="background:#8fd16a">R</span><b>RampTime</b><span></span><small>Onboard new hires on the PMM OS, launch by launch</small></a>
+      <a href="https://jamesallgood99.github.io/contentwaggle/"><span class="ja-ico" style="background:#f2b33d">CW</span><b>ContentWaggle</b><span></span><small>Enablement content that knows when it's stale, and who opened it</small></a>
       <div class="ja-foot"><a href="https://github.com/jamesallgood99">All projects on GitHub</a><a href="https://jamesallgood.com/ai-skills.html">jamesallgood.com</a></div>
     </div>
   </div>
@@ -228,7 +230,7 @@ ${latest ? `<div class="side-card"><h4>Latest update</h4><a class="big" href="${
 <div class="sidebar-foot">${isDemo ? '<span class="mode-pill demo">Demo data</span>' : ''}<span>Reps add intel in #${esc(config.slack.intelChannel)}</span><a class="btn small ghost" href="https://github.com/jamesallgood99/competitive-intel-tracker" rel="noopener">${icon('github')}Source and method</a></div>
 </aside>
 <main>
-${isDemo ? `<div class="banner"><span>You're looking at demo data. ${esc(config.company.name)} and every competitor here are fictional.</span><button class="btn small" type="button" data-tour-open>Take the tour</button></div>` : ''}
+${isDemo ? `<div class="banner"><span>You're looking at demo data. ${esc(DEMO_COMPANIES)} and every competitor here are fictional.</span><button class="btn small" type="button" data-tour-open>Take the tour</button></div>` : ''}
 ${body}
 <footer>Built from the ${esc(config.company.name)} competitive knowledge base. Reps add intel in #${esc(config.slack.intelChannel)}; an admin approves every change. Page built ${prettyDate(today)}.</footer>
 </main>
@@ -336,7 +338,7 @@ function battlecardPage(card) {
     ? `<table><thead><tr><th scope="col">Product</th><th scope="col">What it is</th></tr></thead><tbody>${card.products.map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.description)}</td></tr>`).join('')}</tbody></table>`
     : '';
   const compliance = card.compliance.length
-    ? `<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">${esc(card.name)} claims</th><th scope="col">${esc(config.company.name)}</th></tr></thead><tbody>${card.compliance
+    ? `<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">${esc(card.name)} claims</th><th scope="col">${esc(cat?.company ?? config.company.name)}</th></tr></thead><tbody>${card.compliance
         .map((c) => `<tr><td><b>${esc(c.area)}</b></td><td>${esc(c.them)}</td><td>${esc(c.us)}</td></tr>`)
         .join('')}</tbody></table></div>`
     : '';
@@ -372,6 +374,15 @@ function battlecardPage(card) {
         .join('')}</ul>`
     : `<p class="muted">Nothing yet. Heard something? Post it in #${esc(config.slack.intelChannel)}.</p>`;
 
+  // Send-ready content from ContentWaggle, for cards that carry a contentWaggle block.
+  const cw = config.contentWaggle && card.contentWaggle;
+  const cwUrl = (q) => `${config.contentWaggle.baseUrl}?${q}`;
+  const enablement = cw && card.contentWaggle.enablement?.length
+    ? `<ul class="cw-list">${card.contentWaggle.enablement
+        .map((e) => `<li><a href="${esc(cwUrl(`as=${config.contentWaggle.rep}&preview=${e.asset}`))}" rel="noopener">${esc(e.title)}</a><span class="muted">${esc(e.type)} · ${e.audience === 'external' ? 'can be sent to prospects' : 'internal only'}${e.note ? ` · ${esc(e.note)}` : ''}</span></li>`)
+        .join('')}</ul><p class="cw-more"><a class="btn small" href="${esc(cwUrl(`as=${config.contentWaggle.rep}&competitor=${encodeURIComponent(card.name)}`))}" rel="noopener">All ${esc(card.name)} content in ContentWaggle ↗</a></p>`
+    : '';
+
   const s = card.snapshot ?? {};
   const facts = [
     ['Founded', s.founded], ['Headquarters', s.hq], ['Employees', s.employees], ['Funding', s.funding], ['Leadership', s.leadership],
@@ -390,7 +401,7 @@ function battlecardPage(card) {
   const body = `<p class="crumbs"><a href="../../">Battlecards</a> / <a href="../../#cat-${cat?.id}">${esc(cat?.name ?? card.category)}</a></p>
 <div class="card-head">
 <div><h1>${esc(card.name)}</h1>
-<div class="card-meta">${freshness(card)}<a href="${esc(card.website)}" rel="noopener">${esc(card.website.replace(/^https?:\/\//, ''))}</a><span class="muted">Owner: ${esc(card.owner)}</span></div></div>
+<div class="card-meta">${freshness(card)}<a href="${esc(card.website)}" rel="noopener">${esc(card.website.replace(/^https?:\/\//, ''))}</a><span class="muted">Owner: ${esc(card.owner)}</span>${cw && card.contentWaggle.asset ? `<a href="${esc(cwUrl(`asset=${card.contentWaggle.asset}`))}" rel="noopener">Review status and usage in ContentWaggle ↗</a>` : ''}</div></div>
 <div class="actions"><button class="btn" type="button" data-copy-link>Copy link</button><button class="btn" type="button" data-print>Print</button></div>
 </div>
 <div class="sign" role="note" aria-label="Positioning statement">${pos}</div>
@@ -401,6 +412,7 @@ ${section('where', 'Where they win', theyWin, 'Know these before the call so the
 </div>
 ${section('objections-h', 'Objection handling', objections)}
 ${section('landmines-h', 'Questions to ask the prospect', landmines, 'Each one points at a gap in their offer. Ask, then listen.')}
+${section('content-h', 'Send-ready content', enablement, 'Current, approved assets from ContentWaggle. Sending one creates a tracked link for your prospect.')}
 ${section('intel-h', 'Field intel', intel, 'From reps, approved by the admin. Newest first.')}
 <div class="reference-divider">Reference</div>
 ${section('messaging-h', 'What they say', messaging, 'Their current headline claims, from their own site.')}
